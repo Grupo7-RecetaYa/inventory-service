@@ -27,13 +27,18 @@ jobs:
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
+      sqs:
+        image: softwaremill/elasticmq-native
+        ports:
+          - 9324:9324
     env:
       SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/inventory_db
       SPRING_DATASOURCE_USERNAME: test
       SPRING_DATASOURCE_PASSWORD: test
       JWT_SECRET: clave-solo-para-tests-clave-solo-para-tests-1234567890
       INTERNAL_API_KEY: clave-interna-de-prueba
-      AWS_SQS_ENDPOINT: http://localhost:4566
+      RECETA_SERVICE_URL: http://localhost:8082
+      AWS_SQS_ENDPOINT: http://localhost:9324
       AWS_REGION: us-east-1
       AWS_ACCESS_KEY_ID: test
       AWS_SECRET_ACCESS_KEY: test
